@@ -1,0 +1,6 @@
+# qrcast — everything it needs, and nothing else.
+numpy>=1.24          # block XOR (the fountain code) + image arrays
+zxing-cpp>=2.2       # the QR encoder/decoder (C++; ~90 symbols/s, binary-safe)
+pillow>=10.0         # ONLY for reading/writing image files (sender --frames, receiver --images)
+# optional, receiver.py --camera only:
+# opencv-python

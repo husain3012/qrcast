@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+downloads/
+*.zip
+*.bin
+*.qrlog
+.git

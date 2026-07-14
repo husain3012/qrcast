@@ -1,0 +1,29 @@
+# qrcast — the web UI for screen-to-camera file transfer.
+#
+#   docker compose up --build        then open  http://localhost:8770
+#
+# Run this on BOTH laptops (each one talks only to its own localhost -- there is no network
+# between them; the file crosses as light). Sender shows QR codes, receiver points a camera.
+#
+# Two things worth knowing:
+#   * The CAMERA belongs to the browser, not to the container, so there is no device to pass
+#     through and this works the same on Linux, macOS and Windows.
+#   * Browsers only hand out the camera on a secure origin. http://localhost counts as one,
+#     so use localhost -- NOT the machine's LAN IP (that would need HTTPS).
+services:
+  qrcast:
+    build: .
+    image: qrcast:local
+    container_name: qrcast
+    ports:
+      - "127.0.0.1:8770:8770"      # localhost only: keeps the camera permission valid
+    volumes:
+      - ./downloads:/data          # received files appear here on the host
+    environment:
+      QRCAST_MAX_UPLOAD: "268435456"   # 256 MB cap on the file you can send
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

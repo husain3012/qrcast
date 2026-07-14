@@ -1,0 +1,95 @@
+/* qrcast — one small stylesheet, no framework.
+   The only rule that really matters: the QR canvas must be rendered crisply and never
+   scaled by the browser with smoothing, or the receiver loses contrast before it starts. */
+:root {
+  --bg: #0e1116;
+  --panel: #161b22;
+  --line: #2a313c;
+  --fg: #e6edf3;
+  --dim: #8b949e;
+  --accent: #2f81f7;
+  --ok: #3fb950;
+  --warn: #d29922;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 20px 40px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+header h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+header p { margin: 4px 0 18px; color: var(--dim); }
+
+#tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+#tabs button {
+  background: var(--panel); color: var(--dim); border: 1px solid var(--line);
+  padding: 8px 18px; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 600;
+}
+#tabs button.on { color: var(--fg); border-color: var(--accent); background: #13233c; }
+
+.steps { margin: 0 0 16px; padding-left: 22px; color: var(--dim); }
+.steps li { margin: 2px 0; }
+.steps b { color: var(--fg); }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button, select, input[type="file"], a.primary {
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line);
+  padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer;
+}
+button.primary, a.primary {
+  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+  text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.chk { color: var(--dim); display: flex; gap: 6px; align-items: center; }
+.hint { color: var(--dim); font-size: 12.5px; margin: 6px 0 12px; }
+.warn { color: var(--warn); }
+code { background: #1c2128; padding: 1px 5px; border-radius: 4px; }
+
+/* The display surface. Black bars around it in fullscreen keep the camera's
+   auto-exposure from blowing out the white modules. */
+#stage {
+  background: #000; border: 1px solid var(--line); border-radius: 10px;
+  display: grid; place-items: center; padding: 10px;
+}
+#stage:fullscreen { padding: 0; border: 0; border-radius: 0; }
+/* The canvas sizes ITSELF (app.js) to an integer number of pixels per QR module, and is
+   shown 1:1. Do not set a width here -- any CSS scaling resamples the modules. */
+#screen {
+  background: #fff;
+  max-width: 100%;
+  image-rendering: pixelated;   /* belt and braces, e.g. on a 2x retina display */
+}
+
+#preview { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+#video { width: 100%; max-height: 58vh; display: block; object-fit: contain; }
+
+.bar {
+  position: relative; height: 26px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 10px 0;
+}
+#barFill { height: 100%; width: 0; background: linear-gradient(90deg, #1f6feb, #3fb950); transition: width 0.2s; }
+#barText {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--fg);
+}
+
+.stats {
+  margin-top: 10px; padding: 10px 12px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums; min-height: 20px;
+}
+.stats b { color: var(--fg); }
+
+#result { margin-top: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#result b { color: var(--ok); }
+
+footer {
+  margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 12px;
+  color: var(--dim); font-size: 12.5px; flex-wrap: wrap;
+}

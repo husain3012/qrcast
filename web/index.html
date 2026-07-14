@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qrcast — file transfer by screen and camera</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>qrcast</h1>
+      <p>Move a file between two machines with nothing but a screen and a camera.</p>
+    </header>
+
+    <nav id="tabs">
+      <button data-tab="send" class="on">Send</button>
+      <button data-tab="recv">Receive</button>
+    </nav>
+
+    <!-- ============================================================ SEND -->
+    <section id="send">
+      <ol class="steps">
+        <li>Pick the file, press <b>Start sending</b>, then <b>Fullscreen</b>.</li>
+        <li>On the other machine, open its own qrcast and choose <b>Receive</b>.</li>
+        <li>Point its camera at this screen so the codes fill the view. Wait.</li>
+      </ol>
+
+      <div class="row">
+        <input type="file" id="file" />
+        <select id="profile" title="density vs robustness"></select>
+        <button id="start" class="primary">Start sending</button>
+        <button id="fs" disabled>Fullscreen</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+
+      <p class="hint" id="plan"></p>
+
+      <div id="stage">
+        <!-- The QR frames are drawn here. Nothing else goes on this canvas: the camera
+             on the other side needs a clean, high-contrast, non-scaled image. -->
+        <canvas id="screen" width="1200" height="1200"></canvas>
+      </div>
+
+      <div class="stats" id="sendStats"></div>
+    </section>
+
+    <!-- ========================================================= RECEIVE -->
+    <section id="recv" hidden>
+      <ol class="steps">
+        <li>Press <b>Start camera</b> and allow access (works on <code>localhost</code>).</li>
+        <li>Aim at the sender's screen: the codes should fill most of the preview, sharp.</li>
+        <li>The file saves itself when the last block lands. Nothing is sent back.</li>
+      </ol>
+
+      <div class="row">
+        <select id="cam"></select>
+        <button id="camStart" class="primary">Start camera</button>
+        <button id="camStop" disabled>Stop</button>
+        <span class="hint">the sender's layout is detected automatically</span>
+      </div>
+
+      <div class="bar"><div id="barFill"></div><span id="barText">idle</span></div>
+
+      <div id="preview">
+        <video id="video" playsinline muted></video>
+        <canvas id="grab" hidden></canvas>
+      </div>
+
+      <div class="stats" id="recvStats"></div>
+      <div id="result" hidden>
+        <b>Done.</b> <a id="dl" class="primary" download>Download the file</a>
+        <span class="hint">It is also written to the server's downloads folder.</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>No network between the two machines. Data crosses as light.</span>
+      <span id="tip" class="hint"></span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
